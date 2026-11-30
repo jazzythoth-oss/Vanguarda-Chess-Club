@@ -1,0 +1,274 @@
+<title>Vanguarda Chess Club</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Clube de xadrez independente de Guarulhos. A longa marcha dos peões!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap">
+<style>
+/* Layout: faixas de largura total que alternam papel, tinta e vermelho; títulos enormes em Inter Black; construtivismo em CSS (raios, degraus, cunha). */
+:root{
+  --red:#C41E14; --red-d:#9F160E; --ink:#111111; --ink-2:#1C1C1C; --paper:#F0EBE0; --tan:#B8AE9C; --steel:#4A4A4A;
+  --display:'Inter','Helvetica Neue',Arial,sans-serif; --body:'Inter','Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--paper);outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+.wrap{max-width:1080px;margin:0 auto}
+.band{margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band>.wrap{padding-block:72px}
+.paper{background:var(--paper)} .ink{background:var(--ink);color:var(--paper)} .red{background:var(--red);color:var(--paper)}
+
+/* topo */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:var(--paper);border-bottom:4px solid var(--red)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
+.top .wrap{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;letter-spacing:.12em;font-size:14px;text-transform:uppercase}
+.brand svg{width:34px;height:34px;flex:none}
+.brand small{display:block;font-weight:700;letter-spacing:.3em;font-size:10px;color:var(--tan)}
+nav{margin-left:auto;display:flex;gap:6px 22px;flex-wrap:wrap;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--red)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  repeating-conic-gradient(from 0deg at 78% 72%,var(--red) 0 7.5deg,var(--red-d) 7.5deg 15deg);color:var(--paper)}
+.hero .wrap{padding-block:64px 0;position:relative}
+.eyebrow{font-weight:700;letter-spacing:.3em;font-size:12px;text-transform:uppercase}
+h1{font-family:var(--display);font-weight:900;line-height:.9;letter-spacing:-.035em;margin:14px 0 0;font-size:clamp(46px,11vw,128px);text-wrap:balance}
+h1 span{color:var(--ink);display:block}
+.lead{max-width:34em;font-size:clamp(18px,2.4vw,22px);font-weight:600;margin:28px 0 0}
+.rules{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.rules li{background:var(--ink);color:var(--paper);font-weight:900;letter-spacing:.12em;font-size:12px;text-transform:uppercase;padding:10px 14px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;text-decoration:none;font-weight:900;letter-spacing:.14em;font-size:13px;text-transform:uppercase;padding:16px 22px;border:3px solid var(--ink);background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--paper);color:var(--ink)}
+.btn.alt{background:transparent;color:var(--paper);border-color:var(--paper)}
+.btn.alt:hover{background:var(--paper);color:var(--ink)}
+.stairs{display:flex;align-items:flex-end;gap:0;margin-top:56px;height:300px}
+.stairs .st{flex:1;background:var(--ink);border-top:6px solid var(--paper);position:relative;min-width:0}
+.stairs .st:nth-child(even){background:var(--ink-2)}
+.stairs .st b{position:absolute;left:10px;top:12px;color:var(--red);font-weight:900;font-size:18px}
+.stairs svg{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;width:min(46%,64px);height:auto;margin-bottom:4px}
+.stairs .st:first-child svg{width:min(70%,104px)}
+
+/* encontro */
+.meet .wrap{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+.date{background:var(--red);color:var(--paper);padding:22px 26px;text-align:center;min-width:190px}
+.date strong{display:block;font-size:clamp(52px,9vw,88px);line-height:.95;font-weight:900;letter-spacing:-.03em}
+.date span{display:block;font-weight:900;letter-spacing:.3em;font-size:13px;margin-top:6px}
+.meet h2{margin:0 0 6px}
+.meet .tag{font-weight:700;letter-spacing:.3em;font-size:12px;color:var(--red);text-transform:uppercase}
+.meet .guest{font-size:clamp(28px,5vw,48px);font-weight:900;line-height:1;letter-spacing:-.02em;margin:6px 0 2px}
+.meet p{margin:6px 0 0;color:var(--tan);font-weight:600}
+.meet address{font-style:normal;margin-top:16px;font-weight:700}
+@media (max-width:720px){.meet .wrap{grid-template-columns:1fr}.date{justify-self:start}}
+
+/* títulos de seção */
+.sec-h{display:flex;align-items:flex-end;gap:18px;margin-bottom:34px;flex-wrap:wrap}
+.sec-h .n{background:var(--red);color:var(--paper);font-weight:900;font-size:40px;line-height:1;padding:14px 16px;letter-spacing:-.02em}
+.ink .sec-h .n{background:var(--red)}
+.red .sec-h .n{background:var(--ink)}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.03em;margin:0;text-wrap:balance;text-transform:uppercase}
+.sec-h p{flex-basis:100%;margin:0;font-weight:700;letter-spacing:.24em;font-size:12px;text-transform:uppercase;color:var(--red)}
+.red .sec-h p{color:var(--ink)} .ink .sec-h p{color:var(--tan)}
+.intro{max-width:40em;font-size:20px;font-weight:600;margin:0 0 30px}
+
+/* cartões */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.card{padding:26px;background:var(--ink);color:var(--paper);min-width:0}
+.card.r{background:var(--red)}
+.card.p{background:var(--paper);color:var(--ink);border:4px solid var(--ink)}
+.card h3{margin:0 0 10px;font-weight:900;font-size:24px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.05}
+.card p{margin:0;font-weight:600}
+.card .k{display:block;font-weight:700;letter-spacing:.26em;font-size:11px;text-transform:uppercase;margin-bottom:12px;opacity:.85}
+
+/* patentes */
+.ranks{display:grid;gap:12px;grid-template-columns:repeat(5,1fr)}
+.rank{background:var(--ink);color:var(--paper);padding:20px 14px 18px;text-align:center;min-width:0}
+.rank.top{background:var(--red)}
+.rank .chev{height:74px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;margin-bottom:14px}
+.rank .chev i{display:block;width:44px;height:16px;background:var(--red);clip-path:polygon(0 0,50% 70%,100% 0,100% 30%,50% 100%,0 30%)}
+.rank.top .chev i{background:var(--paper)}
+.rank h3{margin:0;font-weight:900;font-size:clamp(17px,2vw,22px);text-transform:uppercase;overflow-wrap:anywhere}
+.rank span{display:block;margin-top:4px;font-weight:700;letter-spacing:.12em;font-size:13px;color:var(--tan)}
+.rank.top span{color:var(--paper)}
+@media (max-width:860px){.ranks{grid-template-columns:repeat(2,1fr)}.rank:last-child{grid-column:1/-1}}
+
+/* passos */
+.steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:26px}
+.steps li{list-style:none;background:var(--paper);color:var(--ink);padding:22px;font-weight:700;counter-increment:s;min-width:0}
+.steps li::before{content:counter(s);display:block;font-weight:900;font-size:46px;line-height:1;color:var(--red);margin-bottom:8px}
+.steps{padding:0;margin-bottom:0}
+
+/* gestão */
+.org{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.org .card h3{font-size:20px}
+
+/* dinheiro */
+.price{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:14px}
+.price .card{padding:30px}
+.price strong{display:block;font-size:clamp(60px,10vw,104px);line-height:.9;font-weight:900;letter-spacing:-.04em}
+.price span.l{display:block;margin-top:10px;font-weight:900;letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+.price p{margin-top:12px}
+.note{border:4px solid var(--ink);background:var(--paper);color:var(--ink);padding:18px 22px;font-weight:600}
+.note b{display:block;color:var(--red);letter-spacing:.24em;font-size:11px;text-transform:uppercase;margin-bottom:4px}
+.notes{display:grid;gap:12px;margin-top:14px}
+
+/* contato */
+.contact .big{font-weight:900;font-size:clamp(34px,8vw,84px);letter-spacing:-.03em;line-height:1;margin:6px 0 24px;overflow-wrap:anywhere}
+.contact p{max-width:36em;font-weight:600;font-size:19px;margin:0 0 20px}
+.copy{font-family:inherit;font-weight:900;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;line-height:1.55}
+footer{background:var(--red);color:var(--paper);border-top:8px solid var(--ink)}
+footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;font-weight:900;letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+.docs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.doc{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;min-width:0;border:4px solid var(--ink)}
+.doc .th{background:var(--tan);display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;overflow:hidden;border-bottom:4px solid var(--ink)}
+.doc .th img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.doc .bd{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.doc .k{font-weight:700;letter-spacing:.26em;font-size:11px;text-transform:uppercase;color:var(--red)}
+.doc h3{margin:0;font-weight:900;font-size:24px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.05}
+.doc p{margin:0;font-weight:600}
+.doc .btn{margin-top:auto;align-self:flex-start}
+</style>
+
+<header class="top band">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Vanguarda Chess Club, início">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="0,0 40,0 40,12 0,26" fill="#C41E14"/><g fill="#F0EBE0"><circle cx="20" cy="15" r="5"/><rect x="16" y="20" width="8" height="3"/><polygon points="17,23 23,23 25,33 15,33"/><rect x="12" y="33" width="16" height="4"/></g></svg>
+      <span>Vanguarda<small>Chess Club</small></span>
+    </a>
+    <nav aria-label="Seções"><a href="#encontro">Encontro</a><a href="#clube">O clube</a><a href="#patentes">Patentes</a><a href="#dinheiro">Contribuição</a><a href="#membros">Membros</a><a href="#documentos">Documentos</a><a href="#contato">Contato</a></nav>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero band">
+  <div class="wrap">
+    <div class="eyebrow">Clube de xadrez · Guarulhos, SP</div>
+    <h1>A longa marcha <span>dos peões!</span></h1>
+    <p class="lead">O Vanguarda é um clube de xadrez independente, feito por quem joga. Independente, de financiamento coletivo e aberto a quem quer aprender e jogar.</p>
+    <ul class="rules" aria-label="Regras de entrada"><li>A partir de 15 anos</li><li>Entrada aberta · indicação dá vantagem</li><li>R$ 25 na inscrição + R$ 20 por mês</li><li>Visita: R$ 10</li></ul>
+    <div class="cta-row">
+      <a class="btn" href="#encontro">Próximo encontro</a>
+      <a class="btn alt" href="#contato">Falar com o clube</a>
+      <a class="btn alt" href="https://www.instagram.com/vanguarda_chess" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="stairs" aria-hidden="true">
+      <div class="st" style="height:70px"><b>1</b><svg viewBox="0 0 40 40"><g fill="#F0EBE0"><circle cx="20" cy="9" r="5.5"/><rect x="15.5" y="14" width="9" height="3"/><polygon points="16.5,17 23.5,17 26,32 14,32"/><rect x="11" y="32" width="18" height="5"/></g></svg></div>
+      <div class="st" style="height:118px"><b>2</b></div>
+      <div class="st" style="height:166px"><b>3</b></div>
+      <div class="st" style="height:214px"><b>4</b></div>
+      <div class="st" style="height:262px"><b>5</b><svg viewBox="0 0 40 40"><polygon points="4,34 4,12 13,21 20,6 27,21 36,12 36,34" fill="#F0EBE0"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="meet ink band" id="encontro">
+  <div class="wrap">
+    <div class="date"><strong>06.12</strong><span>DOMINGO · 14H</span></div>
+    <div>
+      <div class="tag">Próximo encontro</div>
+      <h2 class="sr" style="position:absolute;left:-9999px">Próximo encontro</h2>
+      <div class="guest">Encontro<br>do Vanguarda</div>
+      <p>Endereço sujeito a alteração.</p>
+      <address>Sesc Cecap · R. Guilherme Lino dos Santos, 1200<br>Jardim Flor do Campo · Guarulhos · SP · CEP 07190-010</address>
+    </div>
+  </div>
+</section>
+
+<section class="paper band" id="clube">
+  <div class="wrap">
+    <div class="sec-h"><div class="n">01</div><h2>O clube</h2><p>O que é o Vanguarda</p></div>
+    <p class="intro">O Vanguarda Chess Club é um clube de xadrez, e como todo clube tem regras de entrada. É para quem tem 15 anos ou mais. A entrada é aberta: a pessoa preenche a ficha de inscrição, e quem foi indicado por um membro tem vantagem. Para fazer parte, paga R$ 25 na inscrição e depois contribui com R$ 20 por mês. Quem só quer conhecer o clube pode fazer uma visita por R$ 10. Quem está começando no xadrez pode entrar: aprender é jogando. Hoje o clube tem seis membros, em fase de abertura para novos membros.</p>
+    <div class="grid">
+      <div class="card"><span class="k">Toda semana</span><h3>Encontros</h3><p>Aos domingos, a partir das 14h: tabuleiro na mesa, treino livre e gente de vários níveis. Sem pressão: aqui se aprende jogando.</p></div>
+      <div class="card r"><span class="k">Todo mês</span><h3>A Aferição</h3><p>Um torneio oficial, normalmente no fim do mês, uma final e um título para quem chegar lá.</p></div>
+      <div class="card p"><span class="k">Para quem joga</span><h3>Evolução por mérito</h3><p>Ninguém sobe por tempo de casa. Cada patente é conquistada no tabuleiro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ink band" id="patentes">
+  <div class="wrap">
+    <div class="sec-h"><div class="n">02</div><h2>As cinco patentes</h2><p>Todo jogador começa em algum lugar</p></div>
+    <div class="ranks">
+      <div class="rank"><div class="chev"><i></i></div><h3>Batedor</h3></div>
+      <div class="rank"><div class="chev"><i></i><i></i></div><h3>Marchador</h3></div>
+      <div class="rank"><div class="chev"><i></i><i></i><i></i></div><h3>Bloco</h3></div>
+      <div class="rank"><div class="chev"><i></i><i></i><i></i><i></i></div><h3>Cunha</h3></div>
+      <div class="rank top"><div class="chev"><i></i><i></i><i></i><i></i><i></i></div><h3>Promovido</h3></div>
+    </div>
+    <p style="margin:22px 0 0;font-weight:800;font-size:20px">Qual vai ser a sua?</p>
+  </div>
+</section>
+
+
+
+<section class="red band" id="dinheiro">
+  <div class="wrap">
+    <div class="sec-h"><div class="n">03</div><h2>Financiamento coletivo</h2><p>Todo mundo ajuda a manter</p></div>
+    <p class="intro">Entrar no Vanguarda tem custo, e ele é pequeno de propósito: o clube é independente e se mantém com a contribuição de quem joga, com prestação de contas mensal.</p>
+    <div class="price">
+      <div class="card"><strong>R$ 25</strong><span class="l">Na inscrição</span><p>Alistamento de R$ 5 (uma vez) mais a primeira mensalidade de R$ 20.</p></div>
+      <div class="card"><strong>R$ 20</strong><span class="l">Por mês</span><p>Por Pix, entre o dia 5 e o dia 20. Dá para pagar vários meses adiantado, com comprovante para você e para o clube.</p></div>
+      <div class="card"><strong>R$ 10</strong><span class="l">Visita</span><p>Para quem não é membro e quer conhecer o clube ou jogar num encontro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="paper band" id="membros">
+  <div class="wrap">
+    <div class="sec-h"><div class="n">04</div><h2>Área dos membros</h2><p>Ficha e regras do jogo</p></div>
+    <div class="grid">
+      <div class="card r"><span class="k">Quero entrar</span><h3>Ficha de inscrição</h3><p>Baixe, preencha e entregue ao clube. Se um membro indicou você, avise na ficha. Arquivo em PDF, pronto para imprimir.</p><p style="margin-top:16px"><a class="btn" href="docs/ficha-de-inscricao-vanguarda.pdf">Baixar a ficha</a></p></div>
+      <div class="card"><span class="k">Como se joga</span><h3>Marcha semanal</h3><p>Nos encontros semanais não há competição oficial nem pontuação: é treino livre, para jogar, aprender e se conhecer. Também pode acontecer online, no LiChess.</p></div>
+      <div class="card p"><span class="k">Todo mês, normalmente no final</span><h3>A Aferição</h3><p>Vitória contra classe superior vale +3, contra a mesma classe +1, derrota tira 1 e empate não pontua. Os dois maiores pontuadores jogam a final e o vencedor leva o título e um prêmio de honra.</p></div>
+      <div class="card"><span class="k">Eventos extras</span><h3>Campeonatos</h3><p>Será cobrada uma entrada, para custear o evento em si e o clube. O valor é divulgado antes de cada evento.</p></div>
+      <div class="card r"><span class="k">Para ler</span><h3>Codices et Regulamenta Interna</h3><p>O regimento e todas as regras do clube, em PDF.</p><p style="margin-top:16px"><a class="btn" href="docs/vanguarda-codex-edicao-publica.pdf">Baixar o Codex</a></p></div>
+    </div>
+    <h3 style="font-weight:900;font-size:24px;text-transform:uppercase;margin:34px 0 14px">Patentes por rating no Chess.com</h3>
+    <div class="ranks">
+      <div class="rank"><div class="chev"><i></i></div><h3>Batedor</h3><span>até 500</span></div>
+      <div class="rank"><div class="chev"><i></i><i></i></div><h3>Marchador</h3><span>501 a 1000</span></div>
+      <div class="rank"><div class="chev"><i></i><i></i><i></i></div><h3>Bloco</h3><span>1001 a 1500</span></div>
+      <div class="rank"><div class="chev"><i></i><i></i><i></i><i></i></div><h3>Cunha</h3><span>1501 a 1900</span></div>
+      <div class="rank top"><div class="chev"><i></i><i></i><i></i><i></i><i></i></div><h3>Promovido</h3><span>1901+</span></div>
+    </div>
+    <p style="margin:18px 0 0;font-weight:700;max-width:44em">Para subir de patente: auditoria do rating no Chess.com, vitória presencial contra alguém da classe que se quer alcançar e a Cerimônia de Coroação, com discurso de 30 segundos ou um café pago.</p>
+  </div>
+</section>
+<section class="red band" id="documentos">
+  <div class="wrap">
+    <div class="sec-h"><div class="n">05</div><h2>Documentos públicos</h2><p>Para ler, baixar e imprimir</p></div>
+    <p class="intro" style="max-width:760px;margin:0 0 30px;font-weight:600">Tudo o que o clube acordou e pode ser público está aqui. O Codex é o regimento do clube e junta os documentos em um só; os outros ficam separados, para quem quer só uma parte.</p>
+    <div class="docs">
+<article class="doc"><div class="th"><img src="docs/img/vanguarda-codex-edicao-publica.jpg" alt="Capa de Vanguarda Codex" loading="lazy"></div><div class="bd"><span class="k">Tudo em um só lugar</span><h3>Codices et Regulamenta Interna</h3><p>Edição pública: o clube, o regimento interno e as Regras das Partidas, ilustrados, em um único documento.</p><a class="btn" href="docs/vanguarda-codex-edicao-publica.pdf" download>Baixar o Codex</a><span class="k" style="color:var(--steel,#4A4843);letter-spacing:.18em">PDF · 47 páginas</span></div></article>
+<article class="doc"><div class="th"><img src="docs/img/regras-das-partidas-vanguarda.jpg" alt="Capa de Regras das Partidas" loading="lazy"></div><div class="bd"><span class="k">Como se joga</span><h3>Regras das Partidas</h3><p>Ritmos, regras de jogo baseadas na FIDE, Aferição, partidas online, quadro-resumo e glossário.</p><a class="btn" href="docs/regras-das-partidas-vanguarda.pdf" download>Baixar as regras</a><span class="k" style="color:var(--steel,#4A4843);letter-spacing:.18em">PDF · 23 páginas</span></div></article>
+<article class="doc"><div class="th"><img src="docs/img/ficha-de-inscricao-vanguarda.jpg" alt="Capa de Ficha de inscrição" loading="lazy"></div><div class="bd"><span class="k">Quero entrar</span><h3>Ficha de inscrição</h3><p>Baixe, preencha e entregue ao clube.</p><a class="btn" href="docs/ficha-de-inscricao-vanguarda.pdf" download>Baixar a ficha</a><span class="k" style="color:var(--steel,#4A4843);letter-spacing:.18em">PDF · pronto para imprimir</span></div></article>
+<article class="doc"><div class="th"><img src="docs/img/convite-vanguarda.jpg" alt="Capa de Convite do Vanguarda" loading="lazy"></div><div class="bd"><span class="k">Para passar adiante</span><h3>Convite do Vanguarda</h3><p>O folheto de convite do clube: o que é, como entrar e quanto custa.</p><a class="btn" href="docs/convite-vanguarda.pdf" download>Baixar o convite</a><span class="k" style="color:var(--steel,#4A4843);letter-spacing:.18em">PDF · A4 paisagem, 2 páginas</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="ink band contact" id="contato">
+  <div class="wrap">
+    <div class="sec-h"><div class="n">06</div><h2>Entre em contato</h2><p>Fale com o Vanguarda</p></div>
+    <p>Para fazer parte, a pessoa preenche a ficha de inscrição e participa de um mês de observação nos encontros, antes de ser efetivada; a indicação por um membro ativo dá vantagem, mas não é obrigatória. Quer conhecer o clube, propor uma parceria ou pedir uma oficina? Chame o clube.</p>
+    <div class="big" id="zap">@vanguarda_chess</div>
+    <div class="cta-row">
+      <a class="btn" style="background:var(--red);border-color:var(--red)" href="https://www.instagram.com/vanguarda_chess" target="_blank" rel="noopener">Chamar no Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap"><span>Vanguarda Chess Club · Guarulhos · SP</span><span>A longa marcha dos peões!</span></div>
+</footer>
+
+
